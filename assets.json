@@ -1,0 +1,23 @@
+{
+  "note": "Placeholder drink photos generated for this build. Replace these files with owner-supplied photos (same filenames, 2:3, transparent PNG/WebP preferred) and update sha256/bytes below.",
+  "assets": [
+    {
+      "file": "assets/drinks/matcha.webp",
+      "sha256": "9a17454bc6d9cd68475e1071faf0ffcf760cbeba7148aa82cf8ed0ff78b63e84",
+      "bytes": 14628,
+      "source": "generated placeholder \u2014 replace with owner photo"
+    },
+    {
+      "file": "assets/drinks/hojicha.webp",
+      "sha256": "58e79146f4556a1c5d35d2bbff5e3d66870bf5e35fac82cb2c7df3447714c7b5",
+      "bytes": 16680,
+      "source": "generated placeholder \u2014 replace with owner photo"
+    },
+    {
+      "file": "assets/drinks/yuzu.webp",
+      "sha256": "d71dfec0ad2802a85cba0b2dba89970b24f19f68781d63ca58010c3b3164345c",
+      "bytes": 16216,
+      "source": "generated placeholder \u2014 replace with owner photo"
+    }
+  ]
+}

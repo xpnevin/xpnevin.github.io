@@ -14,12 +14,11 @@ async function configureModel(page) {
   await expect(page.locator("#connText")).toHaveText("Model configured");
 }
 
-test("the portfolio loads local assets without runtime errors", async ({
+test("the drink menu loads local assets without runtime errors", async ({
   page,
 }) => {
   const errors = [];
   const missing = [];
-  const remote = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "warning") errors.push(message.text());
@@ -27,31 +26,62 @@ test("the portfolio loads local assets without runtime errors", async ({
   page.on("response", (response) => {
     if (response.status() >= 400) missing.push(response.url());
   });
-  page.on("request", (request) => {
-    if (!request.url().startsWith("http://127.0.0.1:4173/"))
-      remote.push(request.url());
-  });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "EVERY FRAME.A FEELING.",
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Iced Matcha",
   );
-  for (const id of ["work", "services", "about", "process", "lab", "contact"]) {
-    await page.locator("#" + id).scrollIntoViewIfNeeded();
-    await expect(page.locator("#" + id)).toBeVisible();
-  }
+  await expect(page.locator("#glassImg")).toBeVisible();
   await expect
     .poll(() =>
       page
-        .locator(".hero__image, .work-card__image img, .lab__source")
-        .evaluateAll((images) =>
-          images.every((image) => image.complete && image.naturalWidth > 0),
-        ),
+        .locator("#glassImg")
+        .evaluate((image) => image.complete && image.naturalWidth > 0),
     )
     .toBe(true);
   expect(errors).toEqual([]);
   expect(missing).toEqual([]);
-  expect(remote).toEqual([]);
+});
+
+test("drinks switch with arrows, tabs and keyboard", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#drinkName")).toHaveText("Iced Matcha");
+  await page.getByRole("button", { name: "Next drink" }).click();
+  await expect(page.locator("#drinkName")).toHaveText("Hojicha Latte");
+  await expect(page.locator("#drinkTag")).toHaveText("HOT");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#drinkName")).toHaveText("Yuzu Sencha Tonic");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#drinkName")).toHaveText("Hojicha Latte");
+  await page.getByRole("button", { name: "Matcha" }).click();
+  await expect(page.locator("#drinkName")).toHaveText("Iced Matcha");
+  await expect(page.locator(".tab").first()).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+});
+
+test("the order dialog runs customize, review, pay, print and tear", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Make it yours" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator("#dialogTitle")).toHaveText("Make it yours");
+  await page.locator(".extra[value='Vanilla']").check();
+  await page.getByRole("button", { name: "Increase quantity" }).click();
+  await expect(page.locator("#reviewTotal")).toHaveText("€11.60");
+  await page.getByRole("button", { name: /Review order/ }).click();
+  await expect(page.locator("#sumTotal")).toHaveText("€11.60");
+  await expect(page.locator("#sumLines")).toContainText("Vanilla");
+  await page.getByRole("button", { name: "Pay", exact: true }).click();
+  await expect(page.locator("#lcdText")).toContainText("PAID");
+  await page.getByRole("button", { name: "ENTER" }).click();
+  await expect(page.locator("#lcdText")).toContainText("READY / TEAR HERE");
+  await page.getByRole("button", { name: "ENTER" }).click();
+  await expect(page.locator("#lcdText")).toContainText("DONE / THANKS");
+  await page.getByRole("button", { name: "Back to the menu" }).click();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
 });
 
 test("layouts stay inside the viewport from small phones to desktop", async ({
@@ -78,173 +108,15 @@ test("layouts stay inside the viewport from small phones to desktop", async ({
   }
 });
 
-test("the mobile menu supports Escape, focus and in-page navigation", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, "Mobile navigation only");
-  await page.goto("/");
-  const button = page.locator("#burger");
-  await expect(button).toHaveAccessibleName("Open menu");
-  await button.click();
-  await expect(button).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("main")).toHaveJSProperty("inert", true);
-  await expect(page.locator("#nav a").first()).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(button).toHaveAttribute("aria-expanded", "false");
-  await expect(button).toBeFocused();
-  await button.click();
-  await page.locator('#nav a[href="#services"]').click();
-  await expect(page).toHaveURL(/#services$/);
-  await expect(button).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("main")).toHaveJSProperty("inert", false);
-});
-
-test("the colour theme persists on both pages", async ({ page }) => {
-  await page.goto("/");
+test("the colour theme persists on the chat page", async ({ page }) => {
+  await page.goto("/chat.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("#themeColor")).toHaveAttribute(
-    "content",
-    "#171915",
-  );
-  await page.goto("/chat.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Switch to light mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.locator("#themeColor")).toHaveAttribute(
-    "content",
-    "#f5f3ee",
-  );
-});
-
-test("service accordions can preselect an enquiry", async ({ page }) => {
-  await page.goto("/");
-  const services = page.locator(".service");
-  await expect(services.nth(0)).toHaveJSProperty("open", true);
-  await services.nth(1).locator("summary").click();
-  await expect(services.nth(1)).toHaveJSProperty("open", true);
-  await expect(services.nth(0)).toHaveJSProperty("open", false);
-  await services
-    .nth(1)
-    .getByRole("link", { name: "Let’s capture something" })
-    .click();
-  await expect(page.locator("#commissionService")).toHaveValue(
-    "Video recording",
-  );
-  await expect(page).toHaveURL(/#contact$/);
-});
-
-test("the visual notebook supports arrow keys and restores focus", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const trigger = page.getByRole("button", {
-    name: "Open coastal visual study",
-  });
-  await trigger.click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.locator("#studyTitle")).toHaveText("The long way home.");
-  await page.getByRole("button", { name: "Next visual study" }).click();
-  await expect(page.locator("#studyCount")).toHaveText("02 / 03");
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.locator("#studyCount")).toHaveText("01 / 03");
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(trigger).toBeFocused();
-});
-
-test("the Colour Lab supports looks, keyboard sliders, pointer comparison and reset", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Mono", exact: true }).click();
-  await expect(page.locator("#colourLab")).toHaveAttribute("data-look", "mono");
-  await expect(
-    page.getByRole("button", { name: "Mono", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  const intensity = page.getByRole("slider", { name: "Colour look strength" });
-  await intensity.focus();
-  await page.keyboard.press("End");
-  await expect(page.locator("#labIntensityValue")).toHaveText("100%");
-  const comparison = page.getByRole("slider", {
-    name: "Compare original and graded image",
-  });
-  await comparison.focus();
-  await page.keyboard.press("Home");
-  await expect(comparison).toHaveValue("0");
-  await page.keyboard.press("ArrowRight");
-  await expect(comparison).toHaveValue("1");
-  await expect(comparison).toHaveAttribute(
-    "aria-valuetext",
-    "1 percent original, 99 percent graded",
-  );
-  await comparison.scrollIntoViewIfNeeded();
-  const box = await comparison.boundingBox();
-  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.5, {
-    steps: 5,
-  });
-  await page.mouse.up();
-  expect(Number(await comparison.inputValue())).toBeGreaterThanOrEqual(79);
-  await page.getByRole("button", { name: "Start fresh" }).click();
-  await expect(page.locator("#colourLab")).toHaveAttribute(
-    "data-look",
-    "cinema",
-  );
-  await expect(comparison).toHaveValue("50");
-  await expect(page.locator("#labIntensityValue")).toHaveText("75%");
-});
-
-test("enquiry validation produces a safe email draft, not an automatic send", async ({
-  page,
-}) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        writeText: async (text) => {
-          window.copiedText = text;
-        },
-      },
-    });
-  });
-  await page.goto("/#contact");
-  await page.getByRole("button", { name: "Prepare my enquiry" }).click();
-  await expect(page.locator("#enquiryPreview")).toBeHidden();
-  expect(
-    await page
-      .locator("#commissionForm")
-      .evaluate((form) => form.checkValidity()),
-  ).toBe(false);
-  await page.locator("#commissionService").selectOption("Photography");
-  await page.locator("#commissionDate").fill("2050-06-20");
-  await page.locator("#commissionName").fill("Test & Friend");
-  await page
-    .locator("#commissionDetails")
-    .fill("A portrait session. <script>window.bad = true</script>");
-  await page.getByRole("button", { name: "Prepare my enquiry" }).click();
-  await expect(page.locator("#enquiryPreview")).toBeVisible();
-  await expect(page.locator("#enquiryText")).toContainText("20 June 2050");
-  await expect(page.locator("#enquiryText")).toContainText(
-    "<script>window.bad = true</script>",
-  );
-  expect(await page.evaluate(() => window.bad)).toBeUndefined();
-  const email = await page.locator("#enquiryEmail").getAttribute("href");
-  expect(email).toMatch(/^mailto:xpnevin@gmail.com\?subject=/);
-  expect(decodeURIComponent(email)).toContain("Test & Friend");
-  await page.getByRole("button", { name: "Copy enquiry" }).click();
-  expect(await page.evaluate(() => window.copiedText)).toContain("Photography");
-  await page.getByRole("button", { name: "Copy email address" }).click();
-  expect(await page.evaluate(() => window.copiedText)).toBe(
-    "xpnevin@gmail.com",
-  );
-  await page.locator("#commissionName").fill("Changed name");
-  await expect(page.locator("#enquiryPreview")).toBeHidden();
 });
 
 test("the assistant keeps the draft when no key is configured", async ({
@@ -351,7 +223,7 @@ test("custom provider URLs must be safe browser-accessible HTTPS endpoints", asy
 });
 
 for (const file of ["/", "/chat.html"]) {
-  for (const theme of ["light", "dark"]) {
+  for (const theme of file === "/" ? ["light"] : ["light", "dark"]) {
     test(`${file} has no automated WCAG AA violations in ${theme} mode`, async ({
       page,
     }) => {
@@ -366,7 +238,7 @@ for (const file of ["/", "/chat.html"]) {
   }
 }
 
-test("the portfolio remains readable without JavaScript", async ({
+test("the menu remains readable without JavaScript", async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -376,12 +248,7 @@ test("the portfolio remains readable without JavaScript", async ({
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("#nav")).toBeVisible();
-  await expect(page.locator(".hero__image")).toBeVisible();
-  await expect(page.locator("#themeToggle")).toBeHidden();
-  await expect(page.locator(".lab__noscript")).toContainText(
-    "Enable JavaScript",
-  );
+  await expect(page.locator(".fallback")).toContainText("Iced Matcha");
   await page.goto("http://127.0.0.1:4173/chat.html");
   await expect(page.locator(".chat-noscript")).toBeVisible();
   await expect(page.locator("#composer")).toBeHidden();

@@ -1,156 +1,99 @@
-# NEVIN — Every frame. A feeling.
+# Mossline Tea Bar — Drink menu
 
-The portfolio of **Nevin Manoj**: video editing, videography and photography.
-A fully static website, deployed directly to GitHub Pages. **No build step,
-framework, runtime packages or third-party font requests.**
+A one-page drink menu for **Mossline**, built as a single self-contained
+`index.html` (no framework, no build step) and deployed directly to GitHub
+Pages. The studio assistant (`chat.html`) is unchanged.
 
-## The identity
+## The idea
 
-An image-led, independent editorial direction rather than a conventional
-portfolio template: oversized condensed headlines, warm paper, electric blue,
-asymmetric image layouts, numbered section rules and a typographic creator card.
-The studio assistant uses the same design system.
+The drink word — **MATCHA**, **HOJICHA**, **YUZU** — is set huge in League
+Gothic across the screen and split into two halves. The glass photo stands
+in the gap. Switching drinks slides the letters out and in with a stagger
+and blur, the glass slides and tilts sideways, and the background and accent
+colours transition through CSS custom properties.
 
-| Token              | Light     | Dark      |
-| ------------------ | --------- | --------- |
-| Paper / background | `#f5f3ee` | `#171915` |
-| Ink / foreground   | `#20211e` | `#f5f3ee` |
-| Accent             | `#2949ed` | `#a3b0ff` |
-| Brand blue         | `#2949ed` | `#2949ed` |
+- Switch with the round side arrows, keyboard arrows, pointer swipe, or the
+  dot + word tabs under the info row.
+- Below the glass: the drink name with a small temperature pill, the
+  description, the price and a **Make it yours** button.
+- Header: only the centred wordmark. No counters, no footer strip.
 
-**Type:** Anton for display, DM Sans for reading and interface, IBM Plex Mono for
-small editorial labels. Latin WOFF2 fonts are self-hosted in `assets/fonts/`, with
-their SIL Open Font License notices alongside them. The first visit opens in
-light mode; a visitor’s explicit theme choice is remembered across both pages.
+## Drinks
 
-## Pages & interactions
+| Drink | Tag | Price | Background | Accent |
+| ----- | --- | ----- | ---------- | ------ |
+| Iced Matcha | ICED | €5.40 | `#E9EADB` | `#4F6B2A` |
+| Hojicha Latte | HOT | €4.80 | `#EFE5DA` | `#7B4A2A` |
+| Yuzu Sencha Tonic | SPARKLING | €5.10 | `#F2EBD3` | `#C9961E` |
 
-### Portfolio (`index.html`)
+Prices are sample content. Edit the `DRINKS` array at the top of the script
+in `index.html` to change names, prices, descriptions or colours.
 
-- A photographic opening frame and a three-image **visual notebook**. Native
-  dialog, previous/next controls, arrow keys, Escape and restored trigger focus.
-- Two **Instagram account links**, preserving the original work destinations.
-- Three native **service accordions**, with links that preselect the enquiry.
-- A typographic introduction to Nevin and a simple three-step process.
-- The **Colour Lab**: four looks (Cinema, Golden, Cobalt, Mono), strength control,
-  original/graded comparison slider, pointer dragging, keyboard controls and reset.
-- A **project enquiry** with service, date, optional name and project notes.
-  Submitting prepares an on-page draft and a mailto link; **nothing is sent
-  automatically**. The visitor can review, copy or open it in their email app.
-  Editing a field invalidates the old draft. The existing Google Form remains
-  available as an alternative.
-- Copy-email control, saved light/dark preference, scroll progress, section-aware
-  navigation, responsive mobile menu and restrained entrance animations.
+## Condensation
 
-### Studio assistant (`chat.html`)
+Iced drinks get a Canvas 2D condensation layer over the photo, masked to the
+photo alpha with `destination-in`:
 
-- Bring-your-own-key chat with OpenAI, OpenRouter, Groq or a custom,
-  browser-accessible, OpenAI-compatible HTTPS endpoint.
-- Prompt starters, streaming or JSON replies, safe basic Markdown, stop, new chat,
-  connection settings and forget-key controls.
-- Provider settings and the key are stored in this browser’s localStorage only.
-  Requests go directly to the selected provider, which must permit browser
-  requests (CORS). **Provider usage may cost money.**
-- Transcripts are held in memory, not persisted or sent to this static site.
-  “New chat” resets them; “Forget key” removes the saved key.
-- Missing-key and provider-error states preserve the message for retry. No real
-  provider keys or live provider calls are needed for the test suite.
+- a faint milky frost film with micro specks under a fog mask;
+- small beads drawn as lenses (a flipped, magnified crop of the photo inside
+  each bead, a soft shadow, a darker rim, a light glint and a highlight);
+- a few larger drops at a time wait, then slide down in stick-slip segments,
+  absorb the beads they touch, erase a clear trail in the fog that slowly
+  fogs over again, and leave tiny beads behind;
+- drops that reach the bottom grow a wet band at the glass base and a soft
+  puddle under the glass, which slowly evaporate.
 
-## Image provenance
+The hot drink has no condensation. The effect pauses while the order dialog
+is open, when the tab is hidden, and under `prefers-reduced-motion` (which
+draws a static frost instead).
 
-The coast, night-street and architecture images are **AI-generated art-direction
-studies**, not claimed client commissions or photographs taken by Nevin. This is
-stated in the interface, visual notebook and Colour Lab. The Instagram links lead
-to Nevin’s original work. Replace the studies with owner-supplied imagery when
-available, updating their alt text and provenance labels at the same time.
+## Order dialog (demo checkout)
 
-All imagery is served locally as optimised WebP. The hero has an 800px alternative
-for smaller screens. The matching 1200×630 JPEG is the social share card.
+A native `<dialog>` with three steps:
 
-## Accessibility & progressive enhancement
+1. **Make it yours** — drink photo and price on the drink colour, extras as
+   checkbox rows (Extra shot +€0.60, Vanilla +€0.40, Cold foam +€0.70),
+   sweetness as a segmented radio (None, Light, Regular, Sweet), a quantity
+   stepper and a **Review order** button with the live total.
+2. **Your order** — summary lines and total, **Back to extras**, and a **Pay**
+   button with the note “Demo checkout. No payment is taken.”
+3. **Receipt printer** — left: a tilted PAID stamp, “Payment received”, the
+   amount and **Back to the menu**; right: a printer body with vents, a green
+   glowing LCD, PRINT / TEAR / DONE lights and a large orange ENTER key.
+   ENTER prints the receipt (paper rises over about 3 s while the LCD fills a
+   12-cell progress bar), then shows READY / TEAR HERE; a second press tears
+   it and the LCD shows DONE / THANKS. Reduced motion skips straight to the
+   printed state.
 
-Semantic headings and landmarks, a skip link, named controls, visible focus,
-pressed states, live status messages, native validation, accessible sliders,
-focus-managed mobile navigation and dialog. Reduced-motion preferences disable
-continuous movement, smooth scrolling and entrance animations.
+## Photos — swapping in your own
 
-Content remains readable without JavaScript, including native service details,
-Instagram links, email and the alternative commission form. Controls requiring
-JavaScript are hidden or accompanied by an explanatory fallback. The assistant
-provides a direct contact link when JavaScript is disabled.
+The current photos in `assets/drinks/` are **generated placeholders**. To use
+your own pictures:
 
-Automated axe checks target WCAG 2 A/AA and 2.1 AA on both pages, both themes and
-mobile/desktop. These checks supplement, rather than replace, manual review.
+1. Export each drink as a **2:3** image, transparent PNG/WebP preferred
+   (transparent backgrounds make the condensation mask follow the glass).
+2. Save them as `assets/drinks/matcha.webp`, `hojicha.webp` and `yuzu.webp`
+   (keep the filenames — the code and `assets.json` reference them).
+3. Update the `sha256` and `bytes` values in `assets.json` for the new files
+   (or just delete those entries — the site does not read `assets.json` at
+   runtime).
 
-## Project contents
+## Pages & checks
 
-```text
-index.html                    Portfolio and enquiry
-chat.html                     Bring-your-own-key studio assistant
-assets/css/style.css          Shared tokens, layout and responsive components
-assets/css/chat.css           Assistant-specific layout
-assets/js/theme.js            Early shared theme restoration and toggle
-assets/js/main.js             Portfolio interactions
-assets/js/chat.js             Existing chat client, refreshed and hardened
-assets/fonts/                 Local fonts and licence notices
-assets/img/                   WebP studies, favicon and social card
-tests/                        Static validation and browser/accessibility tests
-playwright.config.js          Desktop/mobile test setup
-.github/workflows/static.yml  GitHub Pages deployment
-```
+- `index.html` — the drink menu (inline CSS/JS, Google Fonts: League Gothic
+  for the giant word and headings, Figtree for everything else).
+- `chat.html` — the studio assistant, unchanged.
+- `npm run test:static` — validates local assets, anchors, labels and
+  structured data, and syntax-checks the JS files.
+- `npm test` — static checks plus the Playwright suite in `tests/`
+  (menu switching, order flow, layouts, chat, WCAG AA audits, no-JS
+  readability). The browser tests need `npx playwright install chromium`
+  once; they are skipped automatically where the browser cannot be
+  downloaded.
 
-## Local preview
+## Accessibility
 
-Python 3 is enough; there is no installation or build step:
-
-```sh
-python3 -m http.server 3000 --bind 0.0.0.0
-```
-
-Open `http://localhost:3000`. Alternatively, `npm run dev` runs the same server.
-All browser asset paths are relative, so the static site also works in a hosted
-preview or at a GitHub Pages subpath.
-
-## Tests (development only)
-
-Static links, assets, anchors, form labels, JSON-LD and JavaScript syntax:
-
-```sh
-npm run test:static
-```
-
-Full browser tests require Node 22.12+ and Chromium:
-
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-Playwright starts its own temporary static server on port 4173. Tests cover
-responsive layouts (320–1440px), navigation, themes, the gallery, service choices,
-Colour Lab keyboard/pointer interactions, enquiry validation and copying,
-no-JavaScript fallbacks, mocked chat streaming/errors and axe accessibility.
-Set `CHROMIUM_PATH` if your CI already supplies a Chromium executable.
-Test reports, downloaded packages and browser traces are ignored by Git.
-
-## Editing & deployment
-
-- **Content / links:** edit `index.html` or `chat.html`.
-- **Colours / type / spacing:** tokens at the top of `assets/css/style.css`.
-- **Visual notebook:** update the `studies` array in `assets/js/main.js`, plus the
-  corresponding HTML images and labels.
-- **Colour looks:** `--grade` filters under `.colourlab[data-look]` in the CSS.
-- **Email destination:** update the contact links, `data-email`, form action and
-  generated mailto in `main.js`, plus the assistant’s studio information.
-- **Social card:** replace `assets/img/og.jpg`, keeping its 1200×630 dimensions.
-
-The existing Pages workflow publishes the repository on pushes to `main`.
-The site does not need npm or any build service in production.
-
-### Original contact destinations
-
-- Email: **xpnevin@gmail.com**
-- Instagram: [@nevin.xp](https://www.instagram.com/nevin.xp) ·
-  [@nevin_manoj\_\_](https://www.instagram.com/nevin_manoj__)
-- [Commission form](https://docs.google.com/forms/d/e/1FAIpQLScMMtdlPvcL6o0XBwXqrJbJ3QDt0xGXV8yw5osTftCmaxq7Mw/viewform)
+Semantic landmarks and headings, labelled controls, visible focus,
+`aria-current` tabs, a live LCD status, native dialog focus handling, and
+`prefers-reduced-motion` support throughout. Content remains readable without
+JavaScript via the `<noscript>` drink list.
