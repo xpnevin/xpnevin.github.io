@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>found these, thought of you.</title>
+<meta name="description" content="A bouquet that grows for you — found these, thought of you.">
+<meta name="theme-color" content="#070309">
+<meta property="og:title" content="found these, thought of you.">
+<meta property="og:description" content="A bouquet that grows for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xpnevin.github.io/flowers.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23ff8fc0' stroke-width='5'%3E%3Ccircle cx='50' cy='38' r='15' fill='%23ff7fb5' stroke='none'/%3E%3Cpath d='M50 38 C38 22 38 10 50 5 C62 10 62 22 50 38Z'/%3E%3Cpath d='M50 38 C38 22 38 10 50 5 C62 10 62 22 50 38Z' transform='rotate(72 50 38)'/%3E%3Cpath d='M50 38 C38 22 38 10 50 5 C62 10 62 22 50 38Z' transform='rotate(144 50 38)'/%3E%3Cpath d='M50 38 C38 22 38 10 50 5 C62 10 62 22 50 38Z' transform='rotate(216 50 38)'/%3E%3Cpath d='M50 38 C38 22 38 10 50 5 C62 10 62 22 50 38Z' transform='rotate(288 50 38)'/%3E%3C/g%3E%3Cpath d='M50 52 C46 68 44 82 42 95 M50 52 C54 68 56 82 58 95' stroke='%23ff9ec7' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<noscript><style>.draw-path{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
+#stemGroup,#wrapGroup,#bowGroup,#leafGroup{display:none}
+p.noscript-note{top:52%;bottom:auto;font-size:clamp(48px,14vw,84px);letter-spacing:.18em}</style></noscript>
+<style>
+:root{
+  --ink:#f7e8f0;
+  --pink:#ff8fc0;
+  --pink-hot:#ff4f9d;
+  --pink-soft:#ffc2dd;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.45,.64,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  overflow:hidden;
+  background:
+    radial-gradient(1100px 800px at 24% 26%, rgba(255,120,180,.14), transparent 55%),
+    radial-gradient(900px 700px at 62% 55%, rgba(255,80,150,.10), transparent 60%),
+    radial-gradient(1400px 1000px at 50% 110%, rgba(90,20,50,.28), transparent 60%),
+    #050308;
+  color:var(--ink);
+  font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-font-smoothing:antialiased;
+}
+canvas.sky,canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+canvas.sky{z-index:0}
+canvas.fx{z-index:6}
+.vignette{position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%);}
+.grain{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");}
+
+/* ---------- text ---------- */
+.hello{position:fixed;z-index:8;top:0;left:0;right:0;padding-top:clamp(20px,5.2svh,54px);
+  text-align:center;pointer-events:none;will-change:transform}
+.hello h1{
+  margin:0;font-weight:400;font-size:clamp(13px,2.4vw,23px);
+  letter-spacing:.42em;text-indent:.42em;line-height:1.5;color:#f9edf3;
+  text-shadow:0 0 18px rgba(255,150,200,.55),0 0 42px rgba(255,90,160,.30);
+  white-space:nowrap;
+}
+.hello .letter{display:inline-block}
+body.play .hello .letter{animation:letterIn 1.15s var(--ease-out) both;animation-delay:var(--ld,0s)}
+@keyframes letterIn{
+  from{opacity:0;transform:translateY(14px);filter:blur(10px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.hello .sub{
+  margin-top:14px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-size:clamp(15px,2vw,21px);letter-spacing:.14em;color:rgba(255,205,228,.92);
+  max-width:94vw;margin-left:auto;margin-right:auto
+}
+@media (max-width:560px){
+  .hello h1{font-size:clamp(10px,3.2vw,15px);letter-spacing:.14em;text-indent:.14em}
+  .moon-wrap{top:19svh;width:clamp(104px,31vw,150px)}
+}
+body.play .hello .sub{animation:letterIn 1.4s var(--ease-out) both;animation-delay:8.9s}
+
+/* ---------- moon ---------- */
+.moon-wrap{position:fixed;z-index:1;left:clamp(14px,7vw,110px);top:15svh;width:clamp(118px,24vw,264px);aspect-ratio:1;will-change:transform}
+.moon{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 36% 32%, rgba(112,84,96,.26) 0%, rgba(112,84,96,.10) 42%, transparent 68%),
+    radial-gradient(circle at 58% 46%, rgba(112,84,96,.20) 0%, rgba(112,84,96,.07) 45%, transparent 70%),
+    radial-gradient(circle at 44% 64%, rgba(112,84,96,.22) 0%, rgba(112,84,96,.08) 44%, transparent 69%),
+    radial-gradient(circle at 68% 70%, rgba(112,84,96,.16) 0%, rgba(112,84,96,.05) 46%, transparent 70%),
+    radial-gradient(circle at 60% 24%, rgba(150,115,130,.16) 0%, transparent 62%),
+    radial-gradient(circle at 30% 52%, rgba(255,255,255,.35) 0%, transparent 58%),
+    radial-gradient(circle at 34% 30%, #f9ece5 0%, #e6d4d2 38%, #c3adb8 68%, #9d8b94 100%);
+  box-shadow:0 0 70px rgba(255,190,215,.35),0 0 160px rgba(255,130,185,.22),inset -18px -14px 44px rgba(90,45,65,.38),inset 10px 12px 30px rgba(255,255,255,.35);
+}
+.moon::before{content:"";position:absolute;inset:4%;border-radius:50%;clip-path:circle(49% at 50% 50%);
+  filter:blur(7px);opacity:.6;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(118,88,102,.55) 0 7%, transparent 15%),
+    radial-gradient(circle at 57% 45%, rgba(118,88,102,.42) 0 9%, transparent 18%),
+    radial-gradient(circle at 43% 63%, rgba(118,88,102,.48) 0 8%, transparent 16%),
+    radial-gradient(circle at 68% 72%, rgba(118,88,102,.34) 0 6%, transparent 14%),
+    radial-gradient(circle at 62% 24%, rgba(255,255,255,.5) 0 5%, transparent 12%);}
+.moon::after{content:"";position:absolute;inset:-55%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,170,210,.30) 0%,rgba(255,130,185,.12) 38%,transparent 68%);}
+body.play .moon{animation:moonIn 2.6s var(--ease-out) both;animation-delay:.25s}
+@keyframes moonIn{from{opacity:0;transform:translateY(26px) scale(.94);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+/* ---------- stage / svg bouquet ---------- */
+.stage{position:fixed;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;
+  padding:clamp(104px,18svh,170px) 6px clamp(68px,9svh,92px);will-change:transform}
+.sway{height:100%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 92%}
+body.done .sway{animation:sway 9s ease-in-out infinite alternate}
+body.done .sway.pulse{animation:pulseB .9s var(--ease-out)}
+@keyframes sway{from{transform:rotate(-.65deg)}to{transform:rotate(.65deg)}}
+@keyframes pulseB{0%{transform:scale(1)}35%{transform:scale(1.018) rotate(.4deg)}100%{transform:scale(1)}}
+svg#bouquet{height:100%;max-width:97vw;aspect-ratio:740/870;overflow:visible;display:block}
+body.done svg#bouquet{cursor:pointer}
+
+/* halo behind bouquet */
+.halo{opacity:.85}
+body.play .halo{animation:haloIn 3.4s var(--ease-out) both;animation-delay:1.1s}
+@keyframes haloIn{from{opacity:0}to{opacity:.85}}
+
+/* stems + wrap lines draw themselves */
+.draw-path{fill:none;stroke-linecap:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+body.play .draw-path{
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset var(--dur,2.4s) var(--ease-out) var(--d,0s);
+}
+.bow .draw-path{fill:url(#bowGrad)}
+body.play .bow path{animation:bowFill 1s ease both;animation-delay:9.35s}
+@keyframes bowFill{from{fill-opacity:0}to{fill-opacity:.92}}
+
+/* flowers */
+.bloom{transform-box:fill-box;transform-origin:center}
+body.play .bloom{animation:bloomIn 1.55s var(--ease-spring) both;animation-delay:var(--d,0s)}
+@keyframes bloomIn{from{opacity:0;transform:scale(.12) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+.petal-spin{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a,0deg)) scale(1)}
+body.play .petal-spin{animation:petalIn 1.15s var(--ease-spring) both;animation-delay:var(--pd,0s)}
+@keyframes petalIn{
+  from{opacity:0;transform:rotate(calc(var(--a,0deg) - 36deg)) scale(.15)}
+  to{opacity:1;transform:rotate(var(--a,0deg)) scale(1)}
+}
+.flower-center{transform-box:fill-box;transform-origin:center}
+body.play .flower-center{animation:centerIn .9s var(--ease-spring) both;animation-delay:var(--cd,0s)}
+@keyframes centerIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;opacity:.8}
+body.play .leaf{animation:leafIn 1s var(--ease-spring) both;animation-delay:var(--d,0s)}
+@keyframes leafIn{from{opacity:0;transform:scale(.1) rotate(-18deg)}to{opacity:.8;transform:scale(1) rotate(0deg)}}
+
+/* seed spark where growth begins */
+.seed-glow,.seed-core{opacity:0}
+body.play .seed-glow{animation:seedPulse 2.1s var(--ease-out) both;animation-delay:1.25s}
+body.play .seed-core{animation:seedCore 2.1s var(--ease-out) both;animation-delay:1.25s}
+@keyframes seedPulse{0%{opacity:0;transform:scale(.3)}30%{opacity:.95}70%{opacity:.7}100%{opacity:0;transform:scale(2.6)}}
+@keyframes seedCore{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.seed-glow,.seed-core{transform-box:fill-box;transform-origin:center}
+
+/* bow ties itself last */
+.bow{transform-box:fill-box;transform-origin:center}
+body.play .bow{animation:bowIn 1.3s var(--ease-spring) both;animation-delay:8.45s}
+@keyframes bowIn{from{opacity:0;transform:scale(.45) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+.bow path{fill-opacity:.92}
+
+/* static twinkles sprinkled in the svg */
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6) rotate(0deg)}to{opacity:.95;transform:scale(1.15) rotate(20deg)}}
+
+/* ---------- progress + replay ---------- */
+.progress{position:fixed;z-index:8;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(220px,52vw);height:1px;background:rgba(255,190,220,.18);opacity:1;transition:opacity .9s ease;pointer-events:none}
+.progress span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--pink-soft),var(--pink-hot));box-shadow:0 0 12px rgba(255,140,195,.8)}
+body.play .progress span{animation:growBar 10.2s linear forwards}
+body.done .progress{opacity:0}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.replay{
+  position:fixed;z-index:9;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  appearance:none;border:1px solid rgba(255,170,210,.45);border-radius:999px;cursor:pointer;white-space:nowrap;
+  padding:12px 26px;font:inherit;font-size:12.5px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;
+  color:#ffe3f1;background:rgba(46,8,28,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 34px rgba(255,80,150,.22),inset 0 1px 0 rgba(255,255,255,.14);
+  opacity:0;pointer-events:none;transition:opacity .9s ease .15s,transform .9s var(--ease-out) .15s,background .3s ease,box-shadow .3s ease;
+}
+.replay:hover{background:rgba(90,16,48,.72);box-shadow:0 12px 42px rgba(255,80,150,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+.replay:focus-visible{outline:2px solid #ffd7ea;outline-offset:3px}
+body.done .replay{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.replay .ico{display:inline-block;margin-right:.4em}
+
+.noscript-note{position:fixed;z-index:9;left:50%;bottom:26px;transform:translateX(-50%);font-size:22px;letter-spacing:.3em;color:var(--pink-soft)}
+
+/* ---------- reduced motion: show the finished bouquet, calmly ---------- */
+@media (prefers-reduced-motion: reduce){
+  .twinkle{animation:none}
+  body.done .sway,body.done .sway.pulse{animation:none}
+  body.play .draw-path{transition:none;stroke-dasharray:none;stroke-dashoffset:0}
+  body.play .bloom,body.play .petal-spin,body.play .flower-center,body.play .leaf,
+  body.play .bow,body.play .bow path,body.play .moon,body.play .hello .letter,body.play .hello .sub,
+  body.play .halo,body.play .progress span{animation:none}
+  body.play .seed-glow,body.play .seed-core{animation:none;opacity:0}
+}
+body.instant .draw-path{transition:none;stroke-dasharray:none;stroke-dashoffset:0}
+body.instant .bloom,body.instant .petal-spin,body.instant .flower-center,body.instant .leaf,
+body.instant .bow,body.instant .bow path,body.instant .moon,body.instant .hello .letter,body.instant .hello .sub,
+body.instant .halo,body.instant .progress span{animation:none}
+body.instant .seed-glow,body.instant .seed-core{animation:none;opacity:0}
+</style>
+</head>
+<body>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+<div class="moon-wrap" id="moonWrap" aria-hidden="true"><div class="moon"></div></div>
+
+<header class="hello" id="hello">
+  <h1 id="title">found these, thought of you.</h1>
+  <p class="sub">— for you, from under this moon</p>
+</header>
+
+<main class="stage" id="stage">
+  <div class="sway" id="sway">
+    <svg id="bouquet" viewBox="260 140 740 870" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="A glowing bouquet of pink flowers under the moon. Its stems grow upward, the flowers bloom one by one, and a ribbon bow ties itself at the end.">
+      <title>found these, thought of you.</title>
+      <defs>
+        <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff7fb5" stop-opacity=".34"/>
+          <stop offset="55%" stop-color="#ff5da2" stop-opacity=".13"/>
+          <stop offset="100%" stop-color="#ff5da2" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="petalA" cx="50%" cy="92%" r="95%">
+          <stop offset="0%" stop-color="#fff0f7"/>
+          <stop offset="45%" stop-color="#ffa8cf"/>
+          <stop offset="100%" stop-color="#ff4f9d"/>
+        </radialGradient>
+        <radialGradient id="petalB" cx="50%" cy="92%" r="95%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#ffc9e1"/>
+          <stop offset="100%" stop-color="#ff78b4"/>
+        </radialGradient>
+        <radialGradient id="petalC" cx="50%" cy="92%" r="95%">
+          <stop offset="0%" stop-color="#ffe3f1"/>
+          <stop offset="55%" stop-color="#ff8fc0"/>
+          <stop offset="100%" stop-color="#e83e8c"/>
+        </radialGradient>
+        <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ff5da2"/>
+          <stop offset="100%" stop-color="#ffc9e1"/>
+        </linearGradient>
+        <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff7fb5"/>
+          <stop offset="55%" stop-color="#e91e7f"/>
+          <stop offset="100%" stop-color="#b3125f"/>
+        </linearGradient>
+        <radialGradient id="centerGrad" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#fff6c9"/>
+          <stop offset="55%" stop-color="#ffb3d1"/>
+          <stop offset="100%" stop-color="#ff5da2"/>
+        </radialGradient>
+        <radialGradient id="seedGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+          <stop offset="40%" stop-color="#ff9ec7" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#ff5da2" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse class="halo" cx="640" cy="470" rx="390" ry="350" fill="url(#haloGrad)"/>
+      <g id="wrapGroup"></g>
+      <g id="stemGroup"></g>
+      <g id="leafGroup"></g>
+      <g id="flowerGroup"></g>
+      <g id="sparkleGroup" aria-hidden="true"></g>
+
+      <g transform="translate(640 802)">
+        <circle class="seed-glow" r="34" fill="url(#seedGrad)"/>
+        <circle class="seed-core" r="6" fill="#ffffff"/>
+      </g>
+
+      <g class="bow" id="bowGroup">
+        <path class="draw-path" style="--d:8.5s;--dur:1.15s" d="M638 808 C575 750 488 740 480 792 C473 842 565 852 638 820 Z"
+              fill="url(#bowGrad)" stroke="#ffb9d9" stroke-width="2.5"/>
+        <path class="draw-path" style="--d:8.65s;--dur:1.15s" d="M642 808 C705 750 792 740 800 792 C807 842 715 852 642 820 Z"
+              fill="url(#bowGrad)" stroke="#ffb9d9" stroke-width="2.5"/>
+        <path class="draw-path" style="--d:8.8s;--dur:1s" d="M628 820 C600 872 590 926 598 976 L634 948 C639 904 641 860 640 824 Z"
+              fill="url(#bowGrad)" stroke="#ffb9d9" stroke-width="2.5"/>
+        <path class="draw-path" style="--d:8.8s;--dur:1s" d="M652 820 C680 872 690 926 682 976 L646 948 C641 904 639 860 640 824 Z"
+              fill="url(#bowGrad)" stroke="#ffb9d9" stroke-width="2.5"/>
+        <path d="M634 806 C588 776 524 776 518 800 C524 824 588 826 634 814" fill="none" stroke="#ffd7ea" stroke-width="1.8" opacity=".65"/>
+        <path d="M646 806 C692 776 756 776 762 800 C756 824 692 826 646 814" fill="none" stroke="#ffd7ea" stroke-width="1.8" opacity=".65"/>
+        <rect x="614" y="789" width="52" height="38" rx="12" fill="url(#bowGrad)" stroke="#ffd7ea" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+</main>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+<button class="replay" id="replay" type="button" aria-label="Grow it again"><span class="ico" aria-hidden="true">↺</span>grow it again</button>
+
+<noscript><p class="noscript-note" aria-hidden="true">🌸 🌸 🌸</p></noscript>
+
+<script>
+"use strict";
+const SVGNS = "http://www.w3.org/2000/svg";
+const body = document.body;
+const svg = document.getElementById("bouquet");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const instant = reduced || new URLSearchParams(location.search).has("instant");
+const KNOT = { x: 640, y: 802 };
+const DONE_MS = instant ? 60 : 10400;
+
+/* deterministic pseudo-random so the bouquet looks the same every visit */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rand = mulberry32(20261228);
+
+function el(name, attrs, parent){
+  const n = document.createElementNS(SVGNS, name);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function fmt(n){ return Math.round(n * 10) / 10; }
+
+/* ---------------- build the bouquet ---------------- */
+const FLOWERS = [
+  {x:630,y:600,r:48,o:0},{x:540,y:560,r:54,o:1},{x:725,y:560,r:50,o:2},
+  {x:575,y:465,r:70,o:3},{x:695,y:470,r:62,o:4},{x:470,y:495,r:54,o:5},
+  {x:805,y:490,r:48,o:6},{x:625,y:380,r:66,o:7},{x:520,y:390,r:58,o:8},
+  {x:750,y:395,r:56,o:9},{x:420,y:420,r:44,o:10},{x:855,y:420,r:42,o:11},
+  {x:465,y:300,r:52,o:12},{x:650,y:295,r:64,o:13},{x:785,y:315,r:50,o:14},
+  {x:365,y:330,r:40,o:15},{x:880,y:330,r:40,o:16},{x:560,y:232,r:44,o:17},
+  {x:702,y:224,r:46,o:18},{x:405,y:542,r:36,o:19},{x:825,y:566,r:38,o:20},
+  {x:362,y:462,r:34,o:21},{x:868,y:472,r:34,o:22},{x:502,y:646,r:34,o:23},
+  {x:758,y:646,r:34,o:24}
+];
+const centres = [];
+
+function petalPath(r, w){
+  return `M0 0 C ${fmt(-w*r)} ${fmt(-.16*r)} ${fmt(-w*r*1.05)} ${fmt(-.62*r)} 0 ${fmt(-r)} ` +
+         `C ${fmt(w*r*1.05)} ${fmt(-.62*r)} ${fmt(w*r)} ${fmt(-.16*r)} 0 0 Z`;
+}
+function veinPath(r){ return `M0 ${fmt(-.14*r)} C ${fmt(-.06*r)} ${fmt(-.45*r)} ${fmt(.05*r)} ${fmt(-.68*r)} 0 ${fmt(-.88*r)}`; }
+
+function buildBouquet(){
+  const stemGroup = document.getElementById("stemGroup");
+  const flowerGroup = document.getElementById("flowerGroup");
+  const leafGroup = document.getElementById("leafGroup");
+  const wrapGroup = document.getElementById("wrapGroup");
+  const sparkleGroup = document.getElementById("sparkleGroup");
+  const grads = ["url(#petalA)","url(#petalB)","url(#petalC)"];
+  const pollenCols = ["#ffe98a","#ffe98a","#ffe98a","#ffffff","#ffd1e8","#d8e8b0"];
+
+  /* clear-wrap arcs behind the flowers, like cellophane edges */
+  const wraps = [
+    "M640 802 C470 690 365 480 385 255",
+    "M640 802 C520 665 445 470 470 300",
+    "M640 802 C815 690 920 475 900 250",
+    "M640 802 C760 665 835 465 810 295",
+    "M640 802 C410 720 300 560 315 390",
+    "M640 802 C875 720 985 555 970 385"
+  ];
+  wraps.forEach((d,i)=>{
+    el("path",{d:d,class:"draw-path",stroke:i%2?"rgba(255,215,234,.55)":"rgba(255,180,215,.38)","stroke-width":i%2?1.4:2,
+      style:`--d:${(2.6+i*.45).toFixed(2)}s;--dur:3.6s`}, wrapGroup);
+  });
+  /* wrap bands that settle across the stems near the bow */
+  ["M560 852 C615 880 665 880 720 852","M575 892 C620 914 660 914 705 892"].forEach((d,i)=>{
+    el("path",{d:d,class:"draw-path",stroke:"rgba(255,205,228,.6)","stroke-width":1.6,
+      style:`--d:${(7.6+i*.3).toFixed(2)}s;--dur:1.1s`}, wrapGroup);
+  });
+
+  FLOWERS.forEach((f)=>{
+    const stemDelay = 1.65 + f.o * 0.135;
+    const bloomDelay = stemDelay + 1.75 + (f.o%3)*.16;
+    const bend = Math.sin(f.o * 2.39) * 68;
+    const cx = KNOT.x + (f.x-KNOT.x)*.28 + bend;
+    const cy = KNOT.y - (KNOT.y-f.y)*.45;
+    const stemD = `M${KNOT.x} ${KNOT.y} Q ${fmt(cx)} ${fmt(cy)} ${f.x} ${fmt(f.y+6)}`;
+    const stem = el("path",{d:stemD,class:"draw-path flower-stem",stroke:"url(#stemGrad)",
+      "stroke-width":(f.r>54?3.2:(f.r>42?2.6:2.1)).toFixed(1), opacity:.92,
+      style:`--d:${stemDelay.toFixed(2)}s;--dur:${(bloomDelay-stemDelay).toFixed(2)}s`}, stemGroup);
+    f.bloomAt = bloomDelay * 1000;
+    f.stemEl = stem;
+    centres.push(f);
+
+    /* a couple of soft leaves along some stems */
+    if (f.o % 3 === 1){
+      const len = stem.getTotalLength();
+      const pt = stem.getPointAtLength(len*.52);
+      const pt2 = stem.getPointAtLength(len*.58);
+      const ang = Math.atan2(pt2.y-pt.y, pt2.x-pt.x) * 180/Math.PI + (f.o%2? -52 : 52);
+      const leafOuter = el("g",{transform:`translate(${fmt(pt.x)} ${fmt(pt.y)}) rotate(${fmt(ang)})`}, leafGroup);
+      const leaf = el("g",{class:"leaf",style:`--d:${(stemDelay+.9).toFixed(2)}s`}, leafOuter);
+      el("path",{d:petalPath(24,.42),fill:"rgba(255,170,210,.20)",stroke:"rgba(255,215,234,.55)","stroke-width":1.3}, leaf);
+    }
+
+    /* the flower itself */
+    const g = el("g",{class:"flower",transform:`translate(${f.x} ${f.y})`}, flowerGroup);
+    const bloom = el("g",{class:"bloom",style:`--d:${(f.bloomAt/1000).toFixed(2)}s`}, g);
+    const petals = f.r < 36 ? 6 : 8;
+    const baseRot = rand()*40 - 20;
+    const grad = grads[Math.floor(rand()*3)];
+    const widthF = f.r < 36 ? .38 : .47;
+    for (let i=0;i<petals;i++){
+      const a = baseRot + i*(360/petals);
+      const pg = el("g",{class:"petal-spin",style:`--a:${fmt(a)}deg;--pd:${(f.bloomAt/1000 + i*.05).toFixed(2)}s`}, bloom);
+      el("path",{d:petalPath(f.r,widthF),fill:grad,stroke:"#ffd9ec","stroke-width":2,"stroke-linejoin":"round",opacity:.96}, pg);
+      el("path",{d:petalPath(f.r*.62,widthF*.8),fill:"none",stroke:"rgba(255,255,255,.55)","stroke-width":1.2}, pg);
+      el("path",{d:veinPath(f.r),fill:"none",stroke:"rgba(255,240,248,.5)","stroke-width":1.1}, pg);
+      for (let s=0;s<2;s++){
+        el("circle",{cx:fmt((rand()-.5)*f.r*.5),cy:fmt(-f.r*(.35+rand()*.35)),r:Math.max(1.4,f.r*.045),fill:"#ffe9f4",opacity:.55}, pg);
+      }
+    }
+    const cg = el("g",{class:"flower-center",style:`--cd:${(f.bloomAt/1000 + .5).toFixed(2)}s`}, bloom);
+    el("circle",{r:fmt(f.r*.24),fill:"url(#centerGrad)",stroke:"#fff0f7","stroke-width":2}, cg);
+    for (let p=0;p<8;p++){
+      const pa = rand()*Math.PI*2, pr = f.r*.13*rand();
+      el("circle",{cx:fmt(Math.cos(pa)*pr),cy:fmt(Math.sin(pa)*pr),r:Math.max(1.3,f.r*.05),
+        fill:pollenCols[Math.floor(rand()*pollenCols.length)],opacity:.95}, cg);
+    }
+  });
+
+  /* hand-placed twinkles around the bouquet */
+  [[330,300,1],[930,300,.8],[395,615,1.1],[900,620,.9],[640,180,1.2],[300,470,.7],[980,470,.8]].forEach((s,i)=>{
+    const [x,y,k] = s;
+    const path = `M0 ${fmt(-14*k)} L${fmt(3.5*k)} ${fmt(-3.5*k)} L${fmt(14*k)} 0 L${fmt(3.5*k)} ${fmt(3.5*k)} L0 ${fmt(14*k)} L${fmt(-3.5*k)} ${fmt(3.5*k)} L${fmt(-14*k)} 0 L${fmt(-3.5*k)} ${fmt(-3.5*k)} Z`;
+    const twOuter = el("g",{transform:`translate(${x} ${y})`}, sparkleGroup);
+    el("path",{d:path,class:"twinkle",fill:"#ffe3f1",opacity:.8,
+      style:`animation-delay:${(i*.7).toFixed(1)}s`}, twOuter);
+  });
+}
+
+function setupDrawPaths(){
+  document.querySelectorAll(".draw-path").forEach(p=>{
+    try{ p.style.setProperty("--len", Math.ceil(p.getTotalLength())); }catch(e){}
+  });
+}
+
+/* ---------------- title letters ---------------- */
+(function splitTitle(){
+  const h1 = document.getElementById("title");
+  const text = h1.textContent;
+  h1.textContent = "";
+  [...text].forEach((ch,i)=>{
+    const s = document.createElement("span");
+    s.className = "letter";
+    s.style.setProperty("--ld", (0.55 + i*0.07).toFixed(2)+"s");
+    s.textContent = ch === " " ? "\u00A0" : ch;
+    h1.appendChild(s);
+  });
+})();
+
+buildBouquet();
+
+/* ---------------- canvases: stars + sparkles ---------------- */
+const sky = document.getElementById("sky");
+const fx = document.getElementById("fx");
+const sctx = sky.getContext("2d");
+const fctx = fx.getContext("2d");
+let W=0,H=0,DPR=1, stars=[], parts=[];
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  [sky,fx].forEach(c=>{ c.width=W*DPR; c.height=H*DPR; });
+  sctx.setTransform(DPR,0,0,DPR,0,0); fctx.setTransform(DPR,0,0,DPR,0,0);
+  const n = Math.min(190, Math.round(W*H/9000));
+  stars = Array.from({length:n},()=>({
+    x:rand()*W,y:rand()*H,r:.4+rand()*1.4,ph:rand()*Math.PI*2,sp:.4+rand()*1.1,
+    col: rand()<.18 ? "255,180,215" : (rand()<.2 ? "190,210,255" : "255,255,255")
+  }));
+  if (reduced) drawStars(0);
+}
+function drawStars(t){
+  sctx.clearRect(0,0,W,H);
+  for (const s of stars){
+    const a = reduced ? .75 : .28 + .62*Math.abs(Math.sin(t*.001*s.sp + s.ph));
+    sctx.beginPath(); sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sctx.fillStyle = `rgba(${s.col},${a.toFixed(3)})`; sctx.fill();
+  }
+}
+function svgToScreen(x,y){
+  const pt = svg.createSVGPoint(); pt.x=x; pt.y=y;
+  const m = svg.getScreenCTM(); if(!m) return {x:W/2,y:H/2};
+  const p = pt.matrixTransform(m); return {x:p.x,y:p.y};
+}
+function burst(x,y,count,power){
+  for (let i=0;i<count;i++){
+    if (parts.length>320) break;
+    const a = rand()*Math.PI*2, v = (0.4+rand()*1.8)*(power||1);
+    parts.push({type: rand()<.18?"petal":"spark",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,
+      life:0,max:55+rand()*55,size:1+rand()*2.6,rot:rand()*Math.PI,vr:(rand()-.5)*.2,
+      col: rand()<.5?"255,170,210":"255,240,248"});
+  }
+}
+function ambientPetal(){
+  if (parts.length>320) return;
+  const p = svgToScreen(640+(rand()-.5)*520, 640+rand()*160);
+  parts.push({type:Math.random()<.3?"heart":"petal",x:p.x,y:p.y,vx:(rand()-.5)*.5,vy:-.35-rand()*.5,
+    life:0,max:320,size:4+rand()*6,rot:rand()*Math.PI,vr:(rand()-.5)*.03,col:"255,170,210"});
+}
+function drawParts(){
+  fctx.clearRect(0,0,W,H);
+  fctx.globalCompositeOperation = "lighter";
+  parts = parts.filter(p=>p.life<p.max);
+  for (const p of parts){
+    p.life++; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr||0;
+    const fade = Math.sin(Math.PI * Math.min(1,p.life/p.max));
+    if (p.type==="spark"){
+      p.vy += .012; p.vx *= .985;
+      const s=p.size*3;
+      fctx.strokeStyle=`rgba(${p.col},${(fade*.9).toFixed(3)})`; fctx.lineWidth=1.1;
+      fctx.beginPath();
+      fctx.moveTo(p.x-s,p.y); fctx.lineTo(p.x+s,p.y);
+      fctx.moveTo(p.x,p.y-s); fctx.lineTo(p.x,p.y+s);
+      fctx.stroke();
+      fctx.beginPath(); fctx.arc(p.x,p.y,p.size*.7,0,Math.PI*2);
+      fctx.fillStyle=`rgba(255,255,255,${(fade).toFixed(3)})`; fctx.fill();
+    }else{
+      p.vy -= .004; p.vx += Math.sin(p.life*.03)*.012;
+      fctx.save(); fctx.translate(p.x,p.y); fctx.rotate(p.rot);
+      fctx.globalAlpha = fade*.85; fctx.fillStyle = p.type==="heart" ? "#ff8fc0" : "#ffb9d9";
+      fctx.beginPath();
+      if (p.type==="heart"){
+        const s=p.size;
+        fctx.moveTo(0,s*.55);
+        fctx.bezierCurveTo(-s,-s*.1,-s*.45,-s*.95,0,-s*.35);
+        fctx.bezierCurveTo(s*.45,-s*.95,s,-s*.1,0,s*.55);
+      }else{
+        fctx.moveTo(0,-p.size);
+        fctx.bezierCurveTo(p.size*.8,-p.size*.4,p.size*.7,p.size*.6,0,p.size);
+        fctx.bezierCurveTo(-p.size*.7,p.size*.6,-p.size*.8,-p.size*.4,0,-p.size);
+      }
+      fctx.fill(); fctx.restore(); fctx.globalAlpha=1;
+    }
+  }
+  fctx.globalCompositeOperation = "source-over";
+}
+
+/* gentle mouse / touch parallax, smoothed */
+const layers = [
+  {el:document.getElementById("moonWrap"), fx:-14, fy:-9},
+  {el:document.getElementById("stage"), fx:9, fy:6},
+  {el:document.getElementById("hello"), fx:-6, fy:-4}
+];
+let tx=0, ty=0, cx=0, cy=0;
+if (!reduced){
+  window.addEventListener("pointermove", e=>{
+    tx = (e.clientX/W - .5)*2; ty = (e.clientY/H - .5)*2;
+  }, {passive:true});
+}
+let lastAmbient = 0;
+function loop(t){
+  lerpParallax();
+  if (!reduced){ drawStars(t); drawParts(); }
+  if (body.classList.contains("done") && !reduced && t-lastAmbient>950){ ambientPetal(); lastAmbient=t; }
+  requestAnimationFrame(loop);
+}
+function lerpParallax(){
+  cx += (tx-cx)*.045; cy += (ty-cy)*.045;
+  for (const l of layers) l.el.style.transform = `translate3d(${(cx*l.fx).toFixed(2)}px,${(cy*l.fy).toFixed(2)}px,0)`;
+}
+
+/* ---------------- timeline control ---------------- */
+let timers = [];
+function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+function scheduleBursts(){
+  if (instant) { const p=svgToScreen(640,430); burst(p.x,p.y,26,1.1); return; }
+  FLOWERS.forEach(f=>{
+    timers.push(setTimeout(()=>{
+      const p=svgToScreen(f.x,f.y); burst(p.x,p.y, f.r>54?16:10, f.r>54?1.15:.9);
+    }, f.bloomAt));
+  });
+  timers.push(setTimeout(()=>{ const p=svgToScreen(640,802); burst(p.x,p.y,30,1.5); }, 8800));
+}
+function play(){
+  clearTimers();
+  parts = [];
+  body.classList.remove("play","done","instant");
+  setupDrawPaths();
+  /* reset canvas sparkles element position for clean restart */
+  void body.offsetWidth;
+  requestAnimationFrame(()=>{
+    if (instant) body.classList.add("instant");
+    body.classList.add("play");
+    scheduleBursts();
+    timers.push(setTimeout(()=> body.classList.add("done"), DONE_MS));
+  });
+}
+document.getElementById("replay").addEventListener("click", play);
+window.addEventListener("keydown", e=>{
+  if ((e.key==="r"||e.key==="R") && !e.metaKey && !e.ctrlKey) play();
+});
+svg.addEventListener("pointerdown", e=>{
+  if (!body.classList.contains("done")) return;
+  burst(e.clientX, e.clientY, 30, 1.4);
+  const sway=document.getElementById("sway");
+  sway.classList.remove("pulse"); void sway.offsetWidth; sway.classList.add("pulse");
+});
+
+resize();
+window.addEventListener("resize", resize);
+window.addEventListener("orientationchange", ()=>setTimeout(resize,120));
+play();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
