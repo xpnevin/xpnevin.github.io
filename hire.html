@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rates &amp; booking — NEVIN</title>
+<meta name="description" content="Video editing, videography and photography rates from Nevin Manoj. Pick a package, get an instant estimate and send a brief. Replies within one working day.">
+<meta name="theme-color" content="#E7E9E6">
+<link rel="canonical" href="https://xpnevin.github.io/hire.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Rates &amp; booking — NEVIN">
+<meta property="og:description" content="Pick a package, get an instant estimate, send a brief. Video editing, videography and photography.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xpnevin.github.io/hire.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Video editing, videography and photography",
+  "serviceType": "Video editing, videography, photography",
+  "url": "https://xpnevin.github.io/hire.html",
+  "areaServed": "London, United Kingdom",
+  "provider": {
+    "@type": "Person",
+    "name": "Nevin Manoj",
+    "email": "mailto:xpnevin@gmail.com",
+    "url": "https://xpnevin.github.io/",
+    "sameAs": [
+      "https://www.instagram.com/nevin.xp",
+      "https://www.instagram.com/nevin_manoj__"
+    ]
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Packages",
+    "itemListElement": [
+      { "@type": "Offer", "name": "The Edit", "priceCurrency": "GBP", "price": "95", "description": "One edit up to 60 seconds, two revision rounds, three working days." },
+      { "@type": "Offer", "name": "Social pack", "priceCurrency": "GBP", "price": "240", "description": "Three vertical edits from your footage, five working days." },
+      { "@type": "Offer", "name": "Half-day shoot", "priceCurrency": "GBP", "price": "290", "description": "Four hours on location, one 60-second edit included." },
+      { "@type": "Offer", "name": "Full day and edit", "priceCurrency": "GBP", "price": "620", "description": "Eight hours, two locations, a three-minute film and three verticals." }
+    ]
+  }
+}
+</script>
+<style>
+/* ── Rates & booking ──────────────────────────────────────────────────────
+   Static page, no build step, no dependencies. Prices live in the markup as
+   data-price attributes (see README) — change them there and everywhere on
+   this page updates, including the estimate and the composed brief. */
+:root{
+  --bg:#E7E9E6; --panel:#F2F4F1; --ink:#1F1D18;
+  --muted:rgba(31,29,24,.66); --line:rgba(31,29,24,.16); --line-2:rgba(31,29,24,.30);
+  --accent:#2F6E63; --on-accent:#F7F9F6;
+  --sans:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"League Gothic",Impact,"Arial Narrow",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shell:min(1180px,calc(100% - 48px));
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.shell{width:var(--shell);margin-inline:auto}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top__inner{display:flex;align-items:center;gap:18px;justify-content:space-between;min-height:62px}
+.brand{font-family:var(--display);font-size:26px;letter-spacing:.16em;text-transform:uppercase;line-height:1;text-decoration:none;display:inline-flex;align-items:baseline;gap:10px}
+.brand span{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.top__links{display:flex;align-items:center;gap:8px}
+.tlink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;border:1px solid transparent;transition:border-color .2s,background-color .2s}
+.tlink:hover{border-color:var(--line-2)}
+.tlink--solid{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tlink--solid:hover{background:#265a51;border-color:#265a51}
+@media (max-width:560px){.tlink .hide-sm{display:none}.brand span{display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(26px,4vw,40px)}
+.hero h1{font-family:var(--display);font-size:clamp(40px,10vw,110px);font-weight:400;line-height:.92;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:break-word}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:18px;max-width:56ch;font-size:clamp(17px,2.2vw,20px);color:var(--muted)}
+.hero__facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid var(--line-2);border-radius:99px;background:var(--panel)}
+.chip b{color:var(--accent)}
+
+/* work strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.strip a{position:relative;display:block;overflow:hidden;border-radius:12px;border:1px solid var(--line);aspect-ratio:4/3;background:#dfe2de}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.strip a:hover img{transform:scale(1.04)}
+.strip span{position:absolute;left:10px;bottom:10px;background:rgba(31,29,24,.82);color:#F2F4F1;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
+@media (max-width:600px){.strip{grid-template-columns:1fr 1fr}.strip a:last-child{display:none}}
+
+/* layout */
+.book{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,3.4vw,44px);align-items:start;padding-bottom:clamp(44px,7vw,80px)}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+h2{font-family:var(--display);font-size:clamp(30px,4.4vw,42px);font-weight:400;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.sect{margin-bottom:28px}
+.sect__head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
+.sect__head p{font-size:14px;color:var(--muted)}
+
+/* packages */
+.packs{display:grid;gap:10px}
+.pack{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pack:hover{border-color:var(--line-2)}
+.pack:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset,0 10px 24px -18px rgba(31,29,24,.9)}
+.pack input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pack__name{font-size:17px;font-weight:700;display:flex;align-items:center;gap:9px}
+.pack__name .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-2);flex:0 0 14px;display:grid;place-items:center;transition:border-color .2s}
+.pack:has(input:checked) .pack__name .dot{border-color:var(--accent)}
+.pack:has(input:checked) .pack__name .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.pack:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.pack__price{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.pack__price small{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;text-align:right}
+.pack__desc{grid-column:1/-1;font-size:14px;color:var(--muted);max-width:44ch}
+.pack__meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(47,110,99,.12);color:#245c52}
+.tag--ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+/* add-ons */
+.addons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.addons{grid-template-columns:1fr}}
+.addon{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s}
+.addon:hover{border-color:var(--line-2)}
+.addon:has(input:checked){border-color:var(--accent)}
+.addon:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.addon input{position:absolute;opacity:0;width:1px;height:1px}
+.addon .box{width:16px;height:16px;border:2px solid var(--line-2);border-radius:4px;flex:0 0 16px;display:grid;place-items:center;transition:border-color .2s}
+.addon:has(input:checked) .box{border-color:var(--accent);background:var(--accent)}
+.addon:has(input:checked) .box::after{content:"";width:8px;height:4px;border-left:2px solid var(--on-accent);border-bottom:2px solid var(--on-accent);transform:rotate(-45deg) translateY(-1px)}
+.addon__label{display:flex;align-items:center;gap:10px}
+.addon__cost{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* estimate panel */
+.quote{position:sticky;top:78px;background:var(--ink);color:#F2F4F1;border-radius:16px;padding:22px;box-shadow:0 24px 48px -34px rgba(31,29,24,.9)}
+@media (max-width:900px){.quote{position:static}}
+.quote h2{font-size:26px;color:#F2F4F1}
+.quote .mono{color:rgba(242,244,241,.66)}
+.quote__rows{margin:16px 0 0;display:grid;gap:8px;font-size:14px}
+.quote__rows div{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid rgba(242,244,241,.14)}
+.quote__rows div:last-child{border-bottom:0;padding-bottom:0}
+.quote__rows dt,.quote__rows dd{margin:0}
+.quote__rows dd{font-variant-numeric:tabular-nums;text-align:right}
+.quote__total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(242,244,241,.24)}
+.quote__total span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,244,241,.72)}
+.quote__total strong{font-family:var(--display);font-size:clamp(38px,6vw,50px);font-weight:400;line-height:1;letter-spacing:.02em}
+.quote__deposit{margin-top:8px;font-size:13px;color:rgba(242,244,241,.72)}
+.quote__cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:15px 20px;border:0;border-radius:99px;background:var(--on-accent);color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;transition:transform .18s,background-color .2s}
+.quote__cta:hover{transform:translateY(-2px);background:#fff}
+.quote__note{margin-top:12px;font-size:12px;color:rgba(242,244,241,.66);text-align:center}
+
+/* form */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,26px)}
+.field{display:grid;gap:6px;margin-top:14px}
+.field > label,.legend{font-size:13px;font-weight:700;letter-spacing:.01em}
+.field .hint{font-size:12px;color:var(--muted);font-weight:500}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-size:16px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:15px 20px;border:0;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:800;transition:background-color .2s,transform .18s}
+.submit:hover{background:#265a51;transform:translateY(-1px)}
+.formnote{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+
+/* result */
+.result{margin-top:18px;border:1px dashed var(--accent);border-radius:14px;padding:18px;background:rgba(47,110,99,.07)}
+.result[hidden]{display:none}
+.result h3{font-size:16px;font-weight:800}
+.result p{font-size:13px;color:var(--muted);margin-top:4px}
+.result textarea{margin-top:12px;min-height:170px;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:13px;line-height:1.5;background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line-2);background:#fff}
+.btn:hover{border-color:var(--ink)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn--primary:hover{background:#265a51;border-color:#265a51}
+.status{margin-top:10px;font-size:13px;font-weight:600;color:#245c52;min-height:1.2em}
+
+/* process + faq */
+.band{border-top:1px solid var(--line);padding:clamp(34px,5vw,56px) 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.steps{grid-template-columns:1fr}}
+.step{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.step b{display:block;font-family:var(--display);font-size:22px;letter-spacing:.06em;color:var(--accent);font-weight:400}
+.step p{font-size:14px;color:var(--muted);margin-top:6px}
+.faq{display:grid;gap:8px;margin-top:22px;max-width:70ch}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 16px}
+.faq summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 16px;font-size:14px;color:var(--muted);max-width:60ch}
+.faq a{color:var(--accent);text-decoration:underline}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:26px 0 40px}
+.foot__inner{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.foot a{text-decoration:none;font-weight:700}
+.foot a:hover{text-decoration:underline}
+.foot__links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="mono" href="#book" style="position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:10px 14px;z-index:99" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to the booking form</a>
+
+<header class="top">
+  <div class="shell top__inner">
+    <a class="brand" href="index.html">Nevin <span>Rates &amp; booking</span></a>
+    <nav class="top__links" aria-label="Primary">
+      <a class="tlink" href="index.html">← <span class="hide-sm">See the work</span></a>
+      <a class="tlink tlink--solid" href="mailto:xpnevin@gmail.com?subject=Enquiry%20%E2%80%94%20video%20%2F%20photo">Email me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero shell" aria-labelledby="hero-title">
+    <p class="mono">Video · Photo · Edit — Harrow &amp; London</p>
+    <h1 id="hero-title">Pick a package.<br>Know the price.<br><em>Book the date.</em></h1>
+    <p class="lede">No “DM for rates”, no waiting on a quote. Choose what you need below, see the estimate straight away, and send me a brief. I reply within one working day with a firm price and the next free date.</p>
+    <ul class="hero__facts">
+      <li class="chip"><b>24h</b> reply time</li>
+      <li class="chip"><b>50%</b> deposit to book</li>
+      <li class="chip"><b>2</b> revision rounds included</li>
+      <li class="chip">Remote edits worldwide</li>
+    </ul>
+
+    <div class="strip">
+      <a href="index.html"><img src="assets/work/edit.webp" alt="A video edit in progress on a timeline" loading="lazy" width="800" height="600"><span>Edit</span></a>
+      <a href="index.html"><img src="assets/work/reel.webp" alt="Filming a scene on location" loading="lazy" width="800" height="600"><span>Film</span></a>
+      <a href="index.html"><img src="assets/work/still.webp" alt="A portrait photograph from a shoot" loading="lazy" width="800" height="600"><span>Shoot</span></a>
+    </div>
+  </section>
+
+  <div class="shell book" id="book" tabindex="-1">
+    <!-- ── Packages + add-ons ─────────────────────────────────────────── -->
+    <div>
+      <section class="sect" aria-labelledby="pack-title">
+        <div class="sect__head">
+          <h2 id="pack-title">Packages</h2>
+          <p>Prices in GBP, from</p>
+        </div>
+        <div class="packs" id="packs">
+          <label class="pack">
+            <input type="radio" name="package" value="The Edit" data-price="95" data-days="3 working days" checked>
+            <span class="pack__name"><span class="dot" aria-hidden="true"></span>The Edit</span>
+            <span class="pack__price">£95<small>fixed</small></span>
+            <span class="pack__desc">Send your footage, get one finished edit up to 60 seconds — cut, colour, sound and captions.</span>
+            <span class="pack__meta"><span class="tag">3 working days</span><span class="tag tag--ghost">2 revisions</span></span>
+          </label>
+
+          <label class="pack">
+            <input type="radio" name="package" value="Social pack" data-price="240" data-days="5 working days">
+            <span class="pack__name"><span class="dot" aria-hidden="true"></span>Social pack</span>
+            <span class="pack__price">£240<small>fixed</small></span>
+            <span class="pack__desc">Three vertical edits built for TikTok, Reels and Shorts — hooks, captions and a consistent look.</span>
+            <span class="pack__meta"><span class="tag">5 working days</span><span class="tag tag--ghost">3 edits</span></span>
+          </label>
+
+          <label class="pack">
+            <input type="radio" name="package" value="Half-day shoot" data-price="290" data-days="4 working days">
+            <span class="pack__name"><span class="dot" aria-hidden="true"></span>Half-day shoot</span>
+            <span class="pack__price">£290<small>half day</small></span>
+            <span class="pack__desc">Four hours on location, one location, and a 60-second edit delivered with the footage.</span>
+            <span class="pack__meta"><span class="tag">4 hours</span><span class="tag tag--ghost">Edit included</span></span>
+          </label>
+
+          <label class="pack">
+            <input type="radio" name="package" value="Full day and edit" data-price="620" data-days="7 working days">
+            <span class="pack__name"><span class="dot" aria-hidden="true"></span>Full day and edit</span>
+            <span class="pack__price">£620<small>full day</small></span>
+            <span class="pack__desc">Eight hours across two locations: a three-minute film plus three verticals, ready to publish.</span>
+            <span class="pack__meta"><span class="tag">8 hours</span><span class="tag tag--ghost">2 locations</span><span class="tag tag--ghost">7 days</span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="sect" aria-labelledby="addon-title">
+        <div class="sect__head">
+          <h2 id="addon-title">Add-ons</h2>
+          <p>Optional</p>
+        </div>
+        <div class="addons" id="addons">
+          <label class="addon"><span class="addon__label"><span class="box" aria-hidden="true"></span>Rush delivery</span><input type="checkbox" value="Rush delivery" data-price="45"><span class="addon__cost">+£45</span></label>
+          <label class="addon"><span class="addon__label"><span class="box" aria-hidden="true"></span>Burned-in subtitles</span><input type="checkbox" value="Burned-in subtitles" data-price="25"><span class="addon__cost">+£25</span></label>
+          <label class="addon"><span class="addon__label"><span class="box" aria-hidden="true"></span>Extra revision round</span><input type="checkbox" value="Extra revision round" data-price="30"><span class="addon__cost">+£30</span></label>
+          <label class="addon"><span class="addon__label"><span class="box" aria-hidden="true"></span>Vertical crops</span><input type="checkbox" value="Vertical crops" data-price="20"><span class="addon__cost">+£20</span></label>
+          <label class="addon"><span class="addon__label"><span class="box" aria-hidden="true"></span>Second location (shoots)</span><input type="checkbox" value="Second location" data-price="80"><span class="addon__cost">+£80</span></label>
+          <label class="addon"><span class="addon__label"><span class="box" aria-hidden="true"></span>Photo set, 20 edits</span><input type="checkbox" value="Photo set" data-price="120"><span class="addon__cost">+£120</span></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="pitch-title">
+        <h2 id="pitch-title">What you’re paying for</h2>
+        <ul style="margin-top:14px;display:grid;gap:10px;font-size:15px">
+          <li>→ <b>Someone who answers.</b> A real reply with a date and a price, not a form that goes nowhere.</li>
+          <li>→ <b>Footage that’s handled.</b> Backups before I touch anything; your files stay yours.</li>
+          <li>→ <b>An edit that fits the platform.</b> Square, vertical and wide exports included as standard.</li>
+          <li>→ <b>No surprise invoices.</b> The estimate you build here is the price I quote, unless the scope changes — and then I ask first.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ── Estimate + brief ──────────────────────────────────────────── -->
+    <div>
+      <div class="quote" aria-labelledby="estimate-title">
+        <p class="mono">Live estimate</p>
+        <h2 id="estimate-title" style="margin-top:6px">Your quote</h2>
+        <dl class="quote__rows" id="quoteRows">
+          <div><dt id="rowPackageName">The Edit</dt><dd id="rowPackagePrice">£95</dd></div>
+        </dl>
+        <div class="quote__total">
+          <span>Estimate</span>
+          <strong id="estimate" aria-live="polite">£95</strong>
+        </div>
+        <p class="quote__deposit" id="deposit">Deposit to book: £47.50 · balance on delivery</p>
+        <a class="quote__cta" href="#brief">Send this brief →</a>
+        <p class="quote__note">Estimate only — the firm price comes back with your reply.</p>
+      </div>
+
+      <section class="card" id="brief" style="margin-top:18px" aria-labelledby="brief-title">
+        <h2 id="brief-title">Send a brief</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:6px">Takes about a minute. This page builds the email for you — nothing is uploaded or stored anywhere.</p>
+
+        <form id="briefForm" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="when">Ideal date <span class="hint">(optional)</span></label>
+              <input type="date" id="when" name="when">
+            </div>
+            <div class="field">
+              <label for="budget">Budget</label>
+              <select id="budget" name="budget">
+                <option>Around the estimate</option>
+                <option>Under £150</option>
+                <option>£150 – £350</option>
+                <option>£350 – £700</option>
+                <option>£700+ / ongoing</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="details">What are we making?</label>
+            <textarea id="details" name="details" required minlength="12" placeholder="A 45-second launch reel for my clothing brand, filmed in my studio. I have the raw clips and a rough idea of the hook."></textarea>
+            <span class="hint" id="detailsHint">Who it’s for, what it’s for, and anything already shot.</span>
+          </div>
+          <div class="field">
+            <label for="links">Reference links <span class="hint">(optional)</span></label>
+            <input type="text" id="links" name="links" inputmode="url" placeholder="Drive folder, Instagram, a video you like">
+          </div>
+          <button class="submit" type="submit">Build my brief →</button>
+          <p class="formnote">You’ll get the finished email to send from your own inbox. If email isn’t your thing, <a href="https://www.instagram.com/nevin.xp" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">DM me on Instagram</a>.</p>
+        </form>
+
+        <div class="result" id="result" hidden>
+          <h3 id="resultTitle" tabindex="-1">Your brief is ready</h3>
+          <p>Press <b>Open in email app</b> and hit send — or copy the text and paste it wherever you like.</p>
+          <label class="mono" for="briefText" style="display:block;margin-top:12px">Brief</label>
+          <textarea id="briefText" readonly></textarea>
+          <div class="actions">
+            <a class="btn btn--primary" id="mailLink" href="mailto:xpnevin@gmail.com">Open in email app</a>
+            <button class="btn" type="button" id="copyBtn">Copy brief</button>
+            <button class="btn" type="button" id="downloadBtn">Download .txt</button>
+          </div>
+          <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="band" aria-labelledby="how-title">
+    <div class="shell">
+      <h2 id="how-title">How booking works</h2>
+      <ol class="steps">
+        <li class="step"><b>01</b><p><b>You send a brief.</b> The estimate above is a good guess at the price — add detail and it gets closer.</p></li>
+        <li class="step"><b>02</b><p><b>I reply in a day.</b> Firm price, the next free date, and what I need from you.</p></li>
+        <li class="step"><b>03</b><p><b>50% books it.</b> Bank transfer or a payment link — the date is held once the deposit lands.</p></li>
+        <li class="step"><b>04</b><p><b>You get the files.</b> Delivered as shareable links plus platform-ready exports, then the balance.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-title">
+    <div class="shell">
+      <h2 id="faq-title">Questions people actually ask</h2>
+      <div class="faq">
+        <details>
+          <summary>Can you work with footage I’ve already shot?</summary>
+          <p>Yes — that’s the Edit and Social pack. Send clips through Google Drive, Dropbox or WeTransfer. Phone footage is fine as long as it isn’t already heavily filtered.</p>
+        </details>
+        <details>
+          <summary>How do revisions work?</summary>
+          <p>Two rounds are included: one after the first cut, one after the fixes. Extra rounds are £30 each, and any change that adds new scenes is quoted separately before I start.</p>
+        </details>
+        <details>
+          <summary>Do I need to be in London?</summary>
+          <p>Only for shoots, and I travel across London and the Home Counties. Edits happen remotely, so the rest of the world is fine.</p>
+        </details>
+        <details>
+          <summary>What if I need it tomorrow?</summary>
+          <p>Add the rush option above and message me before paying anything. If the date is free, it’s yours; if it isn’t, I’ll say so rather than miss it.</p>
+        </details>
+        <details>
+          <summary>What about a big project that doesn’t fit a package?</summary>
+          <p>Pick the closest package so there’s a starting point, then describe the real scope in the brief. Multi-day shoots, event coverage and ongoing social retainers are all quoted individually.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__inner">
+    <p class="mono">© <span id="year">2026</span> Nevin Manoj · Harrow, London</p>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="mailto:xpnevin@gmail.com?subject=Enquiry%20%E2%80%94%20video%20%2F%20photo">xpnevin@gmail.com</a>
+      <a href="https://www.instagram.com/nevin.xp" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="index.html">The work</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var CONTACT = "xpnevin@gmail.com";
+  var money = function (n) {
+    return "£" + (Math.round(n * 100) / 100).toLocaleString("en-GB", {
+      minimumFractionDigits: n % 1 === 0 ? 0 : 2,
+      maximumFractionDigits: 2,
+    });
+  };
+
+  var form = document.getElementById("briefForm");
+  var packs = Array.prototype.slice.call(
+    document.querySelectorAll('input[name="package"]'),
+  );
+  var addons = Array.prototype.slice.call(
+    document.querySelectorAll("#addons input[type=checkbox]"),
+  );
+  var est = document.getElementById("estimate");
+  var rows = document.getElementById("quoteRows");
+  var deposit = document.getElementById("deposit");
+  var rowName = document.getElementById("rowPackageName");
+  var rowPrice = document.getElementById("rowPackagePrice");
+  var result = document.getElementById("result");
+  var briefText = document.getElementById("briefText");
+  var mailLink = document.getElementById("mailLink");
+  var copyStatus = document.getElementById("copyStatus");
+  var year = document.getElementById("year");
+
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  function chosenPack() {
+    for (var i = 0; i < packs.length; i++) if (packs[i].checked) return packs[i];
+    return packs[0];
+  }
+  function chosenAddons() {
+    return addons.filter(function (input) {
+      return input.checked;
+    });
+  }
+  function totals() {
+    var pack = chosenPack();
+    var base = Number(pack.getAttribute("data-price")) || 0;
+    var extras = chosenAddons().map(function (input) {
+      return { name: input.value, price: Number(input.getAttribute("data-price")) || 0 };
+    });
+    var total = extras.reduce(function (sum, extra) {
+      return sum + extra.price;
+    }, base);
+    return { pack: pack, base: base, extras: extras, total: total };
+  }
+
+  function render() {
+    var quote = totals();
+    rowName.textContent = quote.pack.value;
+    rowPrice.textContent = money(quote.base);
+    // Rebuild the add-on rows each time; there are at most six.
+    Array.prototype.slice
+      .call(rows.querySelectorAll("[data-addon]"))
+      .forEach(function (node) {
+        node.remove();
+      });
+    quote.extras.forEach(function (extra) {
+      var row = document.createElement("div");
+      row.setAttribute("data-addon", "");
+      var dt = document.createElement("dt");
+      dt.textContent = extra.name;
+      var dd = document.createElement("dd");
+      dd.textContent = money(extra.price);
+      row.appendChild(dt);
+      row.appendChild(dd);
+      rows.appendChild(row);
+    });
+    est.textContent = money(quote.total);
+    deposit.textContent =
+      "Deposit to book: " +
+      money(quote.total / 2) +
+      " · balance on delivery";
+  }
+
+  packs.forEach(function (input) {
+    input.addEventListener("change", render);
+  });
+  addons.forEach(function (input) {
+    input.addEventListener("change", render);
+  });
+  render();
+
+  var dateBox = document.getElementById("when");
+  var today = new Date();
+  if (dateBox) {
+    var iso = function (d) {
+      return d.toISOString().slice(0, 10);
+    };
+    dateBox.min = iso(today);
+    dateBox.max = iso(new Date(today.getTime() + 400 * 864e5));
+  }
+
+  function compose() {
+    var quote = totals();
+    var pack = quote.pack;
+    var get = function (id) {
+      var node = document.getElementById(id);
+      return node && node.value ? node.value.trim() : "";
+    };
+    var lines = [
+      "New enquiry — " + pack.value,
+      "",
+      "Estimate: " + money(quote.total) + " (package " + money(quote.base) + ")",
+    ];
+    if (quote.extras.length) {
+      lines.push(
+        "Add-ons: " +
+          quote.extras
+            .map(function (extra) {
+              return extra.name + " " + money(extra.price);
+            })
+            .join(", "),
+      );
+    }
+    lines.push("Turnaround: " + (pack.getAttribute("data-days") || "to be confirmed"));
+    lines.push("");
+    lines.push("Name: " + get("name"));
+    lines.push("Email: " + get("email"));
+    if (get("when")) lines.push("Ideal date: " + get("when"));
+    lines.push("Budget: " + (get("budget") || "around the estimate"));
+    if (get("links")) lines.push("References: " + get("links"));
+    lines.push("");
+    lines.push("The job:");
+    lines.push(get("details"));
+    lines.push("");
+    lines.push("— sent from xpnevin.github.io/hire.html");
+    return lines.join("\n");
+  }
+
+  function build() {
+    if (!form.reportValidity()) return;
+    var text = compose();
+    var pack = chosenPack();
+    var subject = "Enquiry — " + pack.value + " (" + money(totals().total) + ")";
+    briefText.value = text;
+    mailLink.href =
+      "mailto:" +
+      CONTACT +
+      "?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(text);
+    result.hidden = false;
+    copyStatus.textContent = "";
+    document.getElementById("resultTitle").focus();
+    result.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    build();
+  });
+
+  function flash(message) {
+    copyStatus.textContent = message;
+    window.setTimeout(function () {
+      if (copyStatus.textContent === message) copyStatus.textContent = "";
+    }, 3200);
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = briefText.value;
+    if (!text) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          flash("Brief copied — paste it into an email or DM.");
+        },
+        function () {
+          fallbackCopy(text);
+        },
+      );
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    briefText.focus();
+    briefText.select();
+    var done = false;
+    try {
+      done = document.execCommand("copy");
+    } catch (error) {
+      done = false;
+    }
+    flash(done ? "Brief copied." : "Select the text above and copy it manually.");
+  }
+
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    var text = briefText.value;
+    if (!text) return;
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "nevin-brief.txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+    flash("Downloaded as nevin-brief.txt.");
+  });
+})();
+</script>
+</body>
+</html>

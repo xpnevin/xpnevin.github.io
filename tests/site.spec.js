@@ -103,10 +103,45 @@ test("the brief flow opens, reviews and prints a ticket", async ({ page }) => {
   await expect(page.locator("#paper")).toHaveClass(/torn/);
 });
 
+test("the booking page quotes a package, then composes a sendable brief", async ({
+  page,
+}) => {
+  await page.goto("/hire.html");
+  await expect(page.locator("#estimate")).toHaveText("£95");
+  await page.locator(".pack", { hasText: "Social pack" }).click();
+  await expect(page.locator("#estimate")).toHaveText("£240");
+  await page.locator(".addon", { hasText: "Rush delivery" }).click();
+  await expect(page.locator("#estimate")).toHaveText("£285");
+  await expect(page.locator("#deposit")).toContainText("£142.50");
+
+  await page.getByLabel("Your name").fill("Sam Okafor");
+  await page.getByLabel("Email").fill("sam@example.com");
+  await page
+    .getByLabel("What are we making?")
+    .fill("A 45-second launch reel for a clothing brand, shot in my studio.");
+  await page.getByRole("button", { name: "Build my brief →" }).click();
+
+  await expect(page.locator("#result")).toBeVisible();
+  await expect(page.locator("#briefText")).toHaveValue(/New enquiry — Social pack/);
+  await expect(page.locator("#briefText")).toHaveValue(/Estimate: £285/);
+  await expect(page.locator("#briefText")).toHaveValue(/Name: Sam Okafor/);
+  await expect(page.locator("#mailLink")).toHaveAttribute(
+    "href",
+    /^mailto:xpnevin@gmail\.com\?subject=/,
+  );
+});
+
+test("the booking page refuses an empty brief", async ({ page }) => {
+  await page.goto("/hire.html");
+  await page.getByRole("button", { name: "Build my brief →" }).click();
+  await expect(page.locator("#result")).toBeHidden();
+  await expect(page.locator("#name")).toBeFocused();
+});
+
 test("layouts stay inside the viewport from small phones to desktop", async ({
   page,
 }) => {
-  for (const file of ["/", "/chat.html"]) {
+  for (const file of ["/", "/hire.html", "/chat.html"]) {
     await page.goto(file);
     for (const width of [320, 390, 650, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -143,7 +178,7 @@ test("the studio site remains readable without JavaScript", async ({
   await context.close();
 });
 
-for (const file of ["/", "/chat.html"]) {
+for (const file of ["/", "/hire.html", "/chat.html"]) {
   test(`${file} has no automated WCAG AA violations`, async ({ page }) => {
     await page.goto(file);
     const audit = await new AxeBuilder({ page })
