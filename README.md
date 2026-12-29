@@ -37,7 +37,49 @@ whole page eases between palettes as you move through them.
 | File         | Purpose                                                       |
 | ------------ | ------------------------------------------------------------ |
 | `index.html` | The studio menu of three services.                           |
+| `hire.html`  | Rates, packages and a working booking form — the money page.  |
 | `chat.html`  | A small studio assistant (keeps its own design system).      |
+
+## `hire.html` — the money page
+
+This is the only page built to take an enquiry. It quotes and it converts:
+
+- **Four packages** with fixed GBP prices, plus six **add-ons**.
+- **Live estimate** — total, deposit and turnaround update as you pick; it
+  never posts anywhere, so the page still works on GitHub Pages.
+- **Brief builder** — validates the form, composes a finished email
+  (name, email, date, budget, references, the job and the estimate) and gives
+  you **Open in email app**, **Copy brief** or **Download .txt**.
+  It sends nothing itself: the visitor presses send from their own inbox, so
+  there is no backend, no third-party form service and no tracking.
+- **Process + FAQ** so a first-time buyer can say yes without a phone call.
+
+### Change the prices (one place, not five)
+
+Prices live as `data-price` attributes on the package radios and add-on
+checkboxes near the top of `<body>` in `hire.html`:
+
+```html
+<input type="radio" name="package" value="The Edit" data-price="95" data-days="3 working days">
+```
+
+The estimate, the deposit line, the quote rows and the composed brief all read
+from those attributes, so a price change is a one-line edit. Display text
+(`£95`, `3 working days`) appears in the visible card as well — update that
+sentence too. Keep the `Offer` prices in the JSON-LD block in sync.
+
+### Change the details
+
+- Contact address: `CONTACT` in the page script, plus the `mailto:` links in
+  the header, brief panel and footer.
+- Instagram: the profile links in the form note and footer.
+
+### When you want to take payments
+
+Add your Stripe or SumUp payment link next to "Deposit to book" in the quote
+panel (`.quote`), e.g.
+`<a class="quote__cta" href="https://buy.stripe.com/…">Pay deposit</a>`.
+Nothing else on the page needs to change.
 
 ## Local check
 
