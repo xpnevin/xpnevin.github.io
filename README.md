@@ -1,39 +1,37 @@
-# 🕸️ Happy New Year — Spider-Man / Marvel-inspired wish page ♥
+# ♥ Happy New Year — Premium Wish Universe
 
-A single-page, comic-book New Year celebration for **xpnevin.github.io**, live on GitHub Pages.
+A premium, cinematic New Year wish website for **xpnevin.github.io**, live on GitHub Pages.
 
-> Every old file in the repo was deleted and replaced with this fresh page. 🎆
+Inspired by the *energy* of Iron Man's gold/cyan reactor tech and Spider-Man's red-blue light trails — but with **no character and no Spider-Man theme**, so it's for **everyone, wishing anyone**. 🙌🏻
 
-## ✨ What's on the page
+## ✨ What's inside
 
-- **Comic-book hero skyline** with fireworks over the city and a swinging hero on a web
-- **Tap-anywhere fireworks** + falling snow (canvas animation)
-- **Live countdown** to midnight on 1 January (auto-updates the year)
-- **🕸️ THWIP! button** — spidey quips in a speech bubble, comic bursts, confetti & a tiny pop sound
-- **Hero Missions** — 4 tap-to-accept comic panels with a progress bar (Spidey-Sense, Web-Swing, Wall-Crawl, Friendly Neighbourhood)
-- **Wish Card maker** — type a name + a wish, get a personalised comic cover, then copy/share it as a link
-- **A letter from your hero**, a big quote section, marquee ticker and halftone comic styling throughout
+- **Dynamic light** — an aurora glow follows your cursor (smooth-lerped), parallax skyline, drifting light orbs
+- **Buttery-smooth motion** — physics easing, scroll reveals, 3D tilt cards, tap-anywhere fireworks
+- **Wish Maker for anyone** — pick Family / Best Friend / Partner / Teacher / Colleague / Anyone, choose a tone (Heartfelt, Funny, Respectful, Short & Sweet), add names, and the card builds live
+- **Auto-wishes** with shuffle, or write your own
+- **Share anywhere** — Copy Link, WhatsApp, native Share, or **Download Card** as a premium PNG image
+- **3 premium themes** — Arc Reactor (gold/cyan), Hero Energy (red/blue), Cosmic (violet/pink), saved automatically
+- **Templates gallery** + live countdown to 1 January (auto year)
 
-## 🔗 Send someone a personalised wish
+## 🔗 Send someone a wish
 
-The wish lives inside the link (perfect for GitHub Pages — no backend needed):
+Use the Wish Maker on the page, or build a link like:
 
 ```
-https://xpnevin.github.io/?to=Nevin&from=Your+Bestie&wish=Happy+New+Year!+May+your+year+be+spectacular.
+https://xpnevin.github.io/?to=Bestie&from=Nevin&wish=Happy+New+Year!+May+your+year+be+legendary.&rel=friend&tone=heartfelt
 ```
 
-Opening it shows their name in the hero, on the wish card and in the letter. ♥
-
-Or just use the **Make a Wish** form on the page and press **Copy Wish Link / Share Wish**.
+Their name, your wish and the theme appear instantly when they open it. Nothing is uploaded — the wish lives in the link itself.
 
 ## 📁 Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole page (HTML + CSS + JS in one file, no build step) |
-| `assets/city-fireworks.jpg` | Comic-book New Year skyline hero artwork |
-| `favicon.svg` | Spider emblem favicon |
-| `.nojekyll` | Tells GitHub Pages to serve files exactly as-is |
+| `index.html` | The whole site (HTML + CSS + JS, no build step) |
+| `assets/premium-city.jpg` | Premium cosmic city + reactor-ring hero artwork |
+| `favicon.svg` | Reactor-ring favicon |
+| `.github/workflows/static.yml` | GitHub Pages deployment (kept so the site stays live) |
 
 ## 🚀 Local preview
 
@@ -42,8 +40,4 @@ python3 -m http.server 4173
 # open http://127.0.0.1:4173/
 ```
 
-## Notes
-
-Fan-made tribute inspired by comic-book heroes — not affiliated with Marvel/Spider-Man (and no Marvel assets are used; the hero art and character are original illustrations made for this page).
-
-Made with ♥, webs and fireworks. Happy New Year! 🎆🕸️
+Fan-made tribute inspired by cinematic hero worlds — not affiliated with Marvel or any character. Made with ♥ for everyone's New Year.
